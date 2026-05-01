@@ -1,0 +1,19 @@
+{
+  "tokens": [
+    { "token": "name", "label": "Recipe Name" },
+    { "token": "mimg", "label": "Main Image" },
+    { "token": "desc", "label": "Description" },
+    { "token": "ingr", "label": "Ingredients" },
+    { "token": "dirs", "label": "Directions" },
+    { "token": "serv", "label": "Servings" },
+    { "token": "time", "label": "Preparation Times" },
+    { "token": "cuis", "label": "Cuisine" },
+    { "token": "cats", "label": "Categories" },
+    { "token": "note", "label": "Notes" },
+    { "token": "srcs", "label": "Sources" },
+    { "token": "seri", "label": "Serving Ideas" },
+    { "token": "wine", "label": "Suggested Wine " },
+    { "token": "nutr", "label": "Nutrition" },
+    { "token": "rate", "label": "Ratings" }
+  ]
+}

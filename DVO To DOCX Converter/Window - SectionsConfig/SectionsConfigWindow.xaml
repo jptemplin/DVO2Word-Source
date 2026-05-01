@@ -1,0 +1,49 @@
+﻿<Window x:Class="SectionsConfiguration.SectionsConfigWindow"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="Configure DOCX Recipe Sections Order" Height="525" SizeToContent="Width" Background="LightGoldenrodYellow" 
+    Loaded="Window_Loaded" Closing="Window_Closing"
+	DataContext="{Binding RelativeSource={RelativeSource Self}}">
+    <DockPanel Margin="10" LastChildFill="False">
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Height="435">
+            <GroupBox DockPanel.Dock="Left" Header="Available Sections" Padding="10" Margin="0,5,0,10">
+                <ListBox ItemsSource="{Binding Path=LeftDataList}" DisplayMemberPath="Label" Background="Ivory"
+				    FontSize="14" Name="LeftListBox" SelectionChanged="LeftSelectionChanged" Width="200"/>
+            </GroupBox>
+            <UniformGrid Rows="4" Columns="1" HorizontalAlignment="Center" Margin="20,40,20,40">
+                <StackPanel Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Button Name="AddButton" Height="25" Width="80" Margin="0,0,0,5"
+				        Click="AddButton_Click">Add &gt;&gt;</Button>
+                    <Button Name="RemoveButton" Height="25" Width="80"
+				        Click="RemoveButton_Click">&lt;&lt; Remove</Button>
+                </StackPanel>
+                <StackPanel Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Button Name="UpButton" Height="25" Width="80" Margin="0,0,0,5"
+				        Click="MoveUpButton_Click">Move Up</Button>
+                    <Button Name="DownButton" Height="25" Width="80"
+				        Click="MoveDownButton_Click">Move Down</Button>
+                </StackPanel>
+                <StackPanel Orientation="Vertical" VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                    <Button Name="DefaultButton" Height="25" Width="80" Margin="0,0,0,5"
+				        Click="DefaultButton_Click">Default</Button>
+                    <Button Name="ResetButton" Height="25" Width="80" 
+				        Click="ResetButton_Click">Reset</Button>
+                </StackPanel>
+                <StackPanel Orientation="Vertical" VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                    <Button Name="SaveButton" Height="25" Width="80" Margin="0,0,0,5"
+				        Click="SaveButton_Click">Save</Button>
+                    <Button Name="ExitButton" Height="25" Width="80" 
+				        Click="ExitButton_Click">Exit</Button>
+                </StackPanel>
+            </UniformGrid>
+            <GroupBox DockPanel.Dock="Right" Header="Selected Sections" Padding="10" Margin="0,5,0,10">
+                <ListBox ItemsSource="{Binding Path=RightDataList}" DisplayMemberPath="Label" Background="Ivory"
+				    FontSize="14" Name="RightListBox" HorizontalAlignment="Right" SelectionChanged="RightSelectionChanged" 
+                    Width="200" />
+            </GroupBox>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Bottom" Height="35">
+            <Label Name="NotifyLabel" Content="" FontSize="14"></Label>
+        </StackPanel>
+    </DockPanel>
+</Window>

@@ -1,0 +1,15 @@
+{name}
+{mimg}
+{desc}
+{ingr}
+{dirs}
+{serv}
+{time}
+{cuis}
+{cats}
+{note}
+{srcs}
+{seri}
+{wine}
+{nutr}
+{rate}

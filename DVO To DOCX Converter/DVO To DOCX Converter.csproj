@@ -1,0 +1,59 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>DVO_To_DOCX_Converter</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="ClocheIcon.ico" />
+    <None Remove="Files\SectionDefaults.json" />
+    <None Remove="Files\SectionsTemplate.txt" />
+    <None Remove="Files\StyleDefaults.docx" />
+    <None Remove="Files\StylesTemplate.docx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Files\DVO2Word User Guide.pdf" />
+    <EmbeddedResource Include="Files\SectionDefaults.json" />
+    <EmbeddedResource Include="Files\SectionsTemplate.txt" />
+    <EmbeddedResource Include="Files\StyleDefaults.docx" />
+    <EmbeddedResource Include="Files\StylesTemplate.docx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Window - SectionsConfig\" />
+    <Folder Include="Window - DOCX Settings\" />
+    <Folder Include="Window - About\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="ClocheIcon.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+</Project>
