@@ -150,7 +150,7 @@ namespace DVO_To_DOCX_Converter
                 string? filename = Path.GetFileName(file);
                 string? extension = Path.GetExtension(filename)?.ToLower();
 
-                if (extension == ".mz2" || extension == ".mx2")
+                if (extension == ".dvo")
                 {
                     FileNameLabel.Content = files.Count > 1 ? "Multiple Files" : filename;
                     if (file != null) legitRecipes.Add(file);

@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="DVO To DOCX Converter/DVO To DOCX Converter.csproj" />
+  <Project Path="ExportWriters/ExportWriters.csproj" />
+  <Project Path="LivingCookbookData/LivingCookbookData.csproj" />
 </Solution>

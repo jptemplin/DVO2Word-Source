@@ -15,7 +15,7 @@ namespace DVO_To_DOCX_Converter
             viewModel.CanClose += SettingsWindowDone;
         }
 
-        private void SettingsWindowDone(object sender, DOCXEventArgs e)
+        private void SettingsWindowDone(object? sender, DOCXEventArgs e)
         {
             Close();
         }

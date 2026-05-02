@@ -12,7 +12,7 @@ namespace DVO_To_DOCX_Converter;
 
 public partial class DOCXSettingsViewModel : ObservableObject
 {
-    public event EventHandler<DOCXEventArgs> CanClose;
+    public event EventHandler<DOCXEventArgs>? CanClose;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(EditSectionsCommand))]

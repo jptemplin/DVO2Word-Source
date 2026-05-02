@@ -1,0 +1,96 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Platforms>AnyCPU;x86;x64;ARM64</Platforms>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Platform)' == 'x86'">
+		<RuntimeIdentifier>win-x86</RuntimeIdentifier>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Platform)' == 'x64'">
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Platform)' == 'ARM64'">
+		<RuntimeIdentifier>win-arm64</RuntimeIdentifier>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="DocumentFormat.OpenXml" Version="3.4.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\LivingCookbookData\LivingCookbookData.csproj" />
+	</ItemGroup>
+	
+	<ItemGroup>
+		<Compile Update="OXML.InsertName.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertRatings.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertSectionProperties.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertSourceInfo.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertTimes.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertServYield.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertTOC.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertCategories.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertDirectionImage.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertDirections.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertIngredients.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertRecipeMainImage.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXMLGetImageElement.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.Helpers.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.CreateDocFromTemplate.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertCuisine.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertServingIdeas.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertWineSuggestions.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertNutrition.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertDescription.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertNotes.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+		<Compile Update="OXML.InsertCategoryIndex.cs">
+			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+</Project>

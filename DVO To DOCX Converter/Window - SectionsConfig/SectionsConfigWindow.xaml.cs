@@ -14,25 +14,25 @@ namespace SectionsConfiguration
 
     public class ListBoxData
     {
-        public string Token { get; set; }
-        public string Label { get; set; }
+        public string? Token { get; set; }
+        public string? Label { get; set; }
     }
 
     // JSON classes for token data.
     public class SectionToken
     {
         [JsonPropertyName("token")]
-        public string Token { get; set; }
+        public string? Token { get; set; }
 
         [JsonPropertyName("label")]
-        public string Label { get; set; }
+        public string? Label { get; set; }
     }
 
     // JSON class for array of tokens.
     public class SectionTokens
     {
         [JsonPropertyName("tokens")]
-        public SectionToken[] Tokens { get; set; }
+        public SectionToken[]? Tokens { get; set; }
     }
 
     public partial class SectionsConfigWindow : Window
@@ -42,7 +42,7 @@ namespace SectionsConfiguration
 
         public string sectionsFile = string.Empty;
         
-        ListBoxData currentItemSelected;
+        ListBoxData? currentItemSelected;
         int currentItemIndex;
         bool unsavedChanges = false;
 
@@ -51,7 +51,6 @@ namespace SectionsConfiguration
             unsavedChanges = false;
             LeftDataList = [];
             RightDataList = [];
-
             LoadListBoxData(LeftDataList);
 
             sectionsFile = DVO_To_DOCX_Converter.Properties.Settings.Default.CurrentSectionsEdit;
@@ -85,11 +84,14 @@ namespace SectionsConfiguration
             // Read the complete list of allowable sections (token, label)
             // from a JSON file in the program directory.
             string json = FileConstants.ReadResourceFileToString(FileConstants.SectionDefaultsRes);
-            SectionTokens tokens = JsonSerializer.Deserialize<SectionTokens>(json);
+            SectionTokens? tokens = JsonSerializer.Deserialize<SectionTokens>(json);
             
-            foreach (SectionToken token in tokens.Tokens)
+            if (tokens?.Tokens != null)
             {
-                list.Add(new ListBoxData { Token = token.Token, Label = token.Label });
+                foreach (SectionToken token in tokens.Tokens)
+                {
+                    list.Add(new ListBoxData { Token = token.Token, Label = token.Label });
+                }
             }
         }
 
