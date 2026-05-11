@@ -27,7 +27,7 @@ public class FDXFile
                 Name = dvoRecipe.Title ?? "",
 
                 // Description
-                Comments = dvoRecipe.Description ?? "",
+                Description = dvoRecipe.Description ?? "",
 
                 // Yield
                 Yield = dvoRecipe.Yield ?? "",
