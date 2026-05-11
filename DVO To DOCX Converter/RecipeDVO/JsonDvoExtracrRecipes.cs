@@ -223,6 +223,7 @@ internal partial class JsonDvoFileParser : IDvoFileParser
                     EntityType = media.EntityType?.ToString(),
                     MediaType = media.MediaType,
                     MediaContentType = media.MediaContentType,
+                    OriginalDvoFile = FilePath,
                     // Using modern null-conditional check for consistency
                     MediaFileExt = media.MediaContentType?.Split('/').LastOrDefault() ?? string.Empty
                 };

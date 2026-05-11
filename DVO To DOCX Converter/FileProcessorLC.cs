@@ -184,7 +184,7 @@ public class FDXFile
 
                 foreach (var media in dvoRecipe.Media)
                 {
-                    RecipeImage image = GetImageData(dvoFilename, media);
+                    RecipeImage image = GetImageData(media);
                     lcRecipe.RecipeImages.Add(image);
 
                     if (dvoRecipe.Media.First() == media)
@@ -205,7 +205,7 @@ public class FDXFile
         return lcData;
     }
 
-    public static RecipeImage GetImageData(string dvoFilename, DvoMedia media)
+    public static RecipeImage GetImageData(DvoMedia media)
     {
         if (media.ID == null) return new RecipeImage();
 
@@ -214,7 +214,7 @@ public class FDXFile
             FileType = media.MediaFileExt ?? "",
         };
 
-        using FileStream zipToOpen = new(dvoFilename, FileMode.Open);
+        using FileStream zipToOpen = new(media.OriginalDvoFile ?? "", FileMode.Open);
         using ZipArchive archive = new(zipToOpen, ZipArchiveMode.Read);
         ZipArchiveEntry? entry = archive.GetEntry(media.ID);
         if (entry != null)

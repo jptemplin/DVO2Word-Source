@@ -195,6 +195,7 @@ public sealed partial class DsvDvoFileParser : IDvoFileParser
                         EntityType = image.EntityType,
                         MediaType = image.MediaType,
                         MediaContentType = image.MediaContentType,
+                        OriginalDvoFile = FilePath,
                         MediaFileExt = image.MediaContentType != null ?
                             image.MediaContentType.Split('/').LastOrDefault() ?? string.Empty : string.Empty
                     };

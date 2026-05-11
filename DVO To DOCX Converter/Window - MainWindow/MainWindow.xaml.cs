@@ -328,14 +328,13 @@ namespace DVO_To_DOCX_Converter
             {
                 OutputText(sender, "Generating combined export files...");
 
-                var exporter = new RecipeExporter(masterList, combinedPath);
-
                 // Create a path for the combined file (e.g., using the first file's folder)
                 string combinedPath = Path.Combine(
                     Path.GetDirectoryName(ValidDvoFiles[0].FilePath) ?? "",
                     "Combined.dvo"
                 );
 
+                var exporter = new RecipeExporter(masterList, combinedPath);
                 exporter.Export(formats);
 
                 if (formats.DOCX)
