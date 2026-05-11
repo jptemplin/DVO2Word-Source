@@ -40,8 +40,10 @@
                 <GroupBox Header="Select an export format:" Padding="5" Margin="40,0,160,10">
                     <StackPanel>
                         <DockPanel HorizontalAlignment="Left" Margin="0,0,0,15">
-                            <CheckBox x:Name="BtnDOCX" Content="DOCX: Microsoft Word" Margin="00,0,0,0" Click="BtnDOCX_Click" IsChecked="True" />
-                            <CheckBox x:Name="BtnFDX" Content="FDX: Living Cookbook" Margin="20,0,0,0" />
+                            <CheckBox x:Name="BtnDOCX" Content="DOCX: Microsoft Word" Margin="00,0,0,0" 
+                                      Checked="BtnDOCX_Checked" Unchecked="BtnDOCX_Unchecked" IsChecked="True" />
+                            <CheckBox x:Name="BtnFDX" Content="FDX: Living Cookbook" Margin="20,0,0,0" 
+                                      Checked="BtnFDX_Checked" Unchecked="BtnFDX_Unchecked" IsChecked="False"/>
                         </DockPanel >
                     </StackPanel>
                 </GroupBox>

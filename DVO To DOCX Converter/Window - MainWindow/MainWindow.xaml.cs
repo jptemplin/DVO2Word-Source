@@ -1,13 +1,16 @@
-﻿using System;
-using System.IO;
+﻿using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Validation;
+using DVO_To_DOCX_Converter.RecipeDVO;
+using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.IO;
 using System.Threading;
 using System.Windows;
 using System.Windows.Input;
-using Microsoft.Win32;
 
 namespace DVO_To_DOCX_Converter
 {
@@ -17,9 +20,15 @@ namespace DVO_To_DOCX_Converter
     public partial class MainWindow : Window
     {
         private bool Combine; // true = combine all files into one export.
-        private bool keepDOCX;
-        private bool keepFDX;
-        private bool insertIndex;
+
+        public struct FormatOptions
+        {
+            public FormatOptions() => DOCX = FDX = false;
+            public bool DOCX { get; set; }
+            public bool FDX { get; set; }
+        }
+
+        public FormatOptions formats;
 
         // Background worker puts the export work on another thread.
         // The AutoResetEvent is used by the worker to signal that it has
@@ -27,7 +36,7 @@ namespace DVO_To_DOCX_Converter
         private readonly BackgroundWorker? worker = null;
         private readonly AutoResetEvent doneEvent = new(false);
 
-        private readonly List<string> legitRecipes = [];
+        private readonly List<IDvoFileParser> ValidDvoFiles = [];
         private readonly Stopwatch stopwatch = new();
         private readonly string dropMsg =
             "Drag/drop or copy/paste one or more Cook'n .dvo files here...";
@@ -131,44 +140,79 @@ namespace DVO_To_DOCX_Converter
         {
             FileNameLabel.Content = "";
             FileDropTarget.Items.Clear();
-            legitRecipes.Clear();
+            ValidDvoFiles.Clear();
 
-            keepDOCX = BtnDOCX.IsChecked.GetValueOrDefault();
-            keepFDX = BtnFDX.IsChecked.GetValueOrDefault();
-            insertIndex = false;
-
-            if (!keepDOCX && !keepFDX) 
+            if (!formats.DOCX && !formats.FDX)
             {
-                string errorStr = $"ERROR: No export format selected. Select one and try again.";
-                OutputTextMainThread("");
+                string errorStr = $"ERROR: No export format selected above. Check at least one and try again.";
+                FileNameLabel.Content = "No export format selected!";
                 OutputTextMainThread(errorStr);
+                OutputTextMainThread("");
+                OutputTextMainThread(dropMsg);
                 return;
             }
 
-            foreach (var file in files)
+            foreach (string? file in files)
             {
-                string? filename = Path.GetFileName(file);
-                string? extension = Path.GetExtension(filename)?.ToLower();
+                if (file == null) continue;
 
-                if (extension == ".dvo")
+                string? filename = Path.GetFileName(file);
+                string? extension = Path.GetExtension(filename);
+                if (filename == null || extension == null) continue;
+
+                string errMsg;
+                IDvoFileParser? parser = null;
+                switch (DvoFileTypeDetector.DetectFormat(file))
                 {
-                    FileNameLabel.Content = files.Count > 1 ? "Multiple Files" : filename;
-                    if (file != null) legitRecipes.Add(file);
+                    case DvoFileType.DsvDvo:
+                        parser = new DsvDvoFileParser(file);
+                        errMsg = "";
+                        break;
+                    case DvoFileType.JsonDvo:
+                        parser = new JsonDvoFileParser(file);
+                        errMsg = "";
+                        break;
+                    case DvoFileType.BinaryDvo:
+                        errMsg = "is an older, unsupported version of the .dvo file format.\n";
+                        errMsg += "   Only .dvo files created with Cook'n 9.0 or later are supported.\n";
+                        errMsg += "   Import and re-export your file with a newer version of Cook'n.";
+                        break;
+                    case DvoFileType.NotDvo:
+                        errMsg = "is not a .dvo file.";
+                        break;
+                    case DvoFileType.MissingInternalFiles:
+                        errMsg = "is missing one or more required internal files.\n";
+                        errMsg += "   Please email support a copy of your file.";
+                        break;
+                    case DvoFileType.CorruptDvo:
+                        errMsg = "is corrupt. It can't be read as a .dvo file.\n";
+                        errMsg += "   Please email support a copy of your file.";
+                        break;
+                    default:
+                        errMsg = "unknown file error. Please email support a copy of your file.";
+                        break;
                 }
-                else
+
+                // If errMsg is not empty, then the file is not legit. Skip it.
+                if (!String.IsNullOrEmpty(errMsg))
                 {
-                    string errorStr = $"ERROR: {filename} is not a Cook'n .dvo file.";
-                    OutputTextMainThread(errorStr);
+                    OutputTextMainThread($"ERROR: \"{filename}\" {errMsg}");
+                    continue;
                 }
+
+                // File is legit, so add it to the list of valid DVO files and display the filename in the UI.
+                FileNameLabel.Content = files.Count > 1 ? "Multiple Files" : filename;
+                if (parser != null) ValidDvoFiles.Add(parser);
             }
-            if (legitRecipes.Count > 0)
+            if (ValidDvoFiles.Count > 0)
             {
                 // Sort the filenames. This makes the list consistent
                 // for regression testing regardles of the drop order.
-                legitRecipes.Sort();
+                ValidDvoFiles.Sort((a, b) =>
+                    StringComparer.OrdinalIgnoreCase.Compare(a.FilePath, b.FilePath));
 
                 //Change the cursor and launch the background worker.
-                Mouse.OverrideCursor = Cursors.Wait;
+                //Mouse.OverrideCursor = Cursors.Wait;
                 worker?.RunWorkerAsync();
             }
             else
@@ -233,43 +277,119 @@ namespace DVO_To_DOCX_Converter
 
         private void ProcessRecipes(object? sender, DoWorkEventArgs e)
         {
-            if (legitRecipes.Count == 0) return;
+            if (ValidDvoFiles.Count == 0) return;
 
             stopwatch.Restart();
+            int totalRecipeCount = 0;
 
-            string msg = $"Processing {legitRecipes.Count} file";
-            if (legitRecipes.Count > 1) msg += "s";
-            msg += ":";
-            OutputText(sender, msg);
+            // This list will aggregate recipes only if 'Combine' is true
+            List<DvoRecipe> masterList = [];
 
-            int recipeCount = 0;
+            string startMsg = Combine ? "Combining" : "Processing";
+            OutputText(sender, $"{startMsg} {ValidDvoFiles.Count} file(s):");
 
-            if (Combine)
+            foreach (IDvoFileParser parser in ValidDvoFiles)
             {
-                OutputText(sender, "Combining all dropped files into one export file.");
-                //recipeCount += MCUtils.ProcessRecipeFiles(legitRecipes, keepDOCX, keepFDX, insertIndex, sender);
-            }
-            else
-            {
-                OutputText(sender, "Writing an export file for each dropped file.");
-                foreach (string file in legitRecipes)
+                // 1. Extract recipes for the current file
+                // We run the Task synchronously because we are already on a background thread.
+                List<DvoRecipe> fileRecipes = parser.ExtractRecipesAsync().GetAwaiter().GetResult();
+                totalRecipeCount += fileRecipes.Count;
+
+                // 2. Feedback: Let the user know we found recipes in this specific file
+                string fileName = Path.GetFileName(parser.FilePath);
+                OutputText(sender, $"  > {fileName}: {fileRecipes.Count} recipes found.");
+
+                if (Combine)
                 {
-                    List<string> filelist = [file];
-                    //recipeCount += MCUtils.ProcessRecipeFiles(filelist, keepDOCX, keepFDX, insertIndex, sender);
+                    // Aggregate into the big list (uses that efficient AddRange we started with!)
+                    masterList.AddRange(fileRecipes);
+                }
+                else
+                {
+                    // Export this file immediately (1:1 relationship)
+                    var exporter = new RecipeExporter(fileRecipes, parser.FilePath);
+                    exporter.Export(formats);
+
+                    if (formats.DOCX)
+                    {
+                        OutputText(sender, $"   Exported DOCX: {exporter.DOCXFileName}");
+#if DEBUG
+                        ValidateWordDocument(exporter.DOCXFileName, sender!);
+#endif
+                    }
+
+                    if (formats.FDX)
+                        OutputText(sender, $"   Exported FDX:  {exporter.FDXFileName}");
                 }
             }
 
+            // 3. Handle the Combined Export if necessary
+            if (Combine && masterList.Count > 0)
+            {
+                OutputText(sender, "Generating combined export files...");
+
+                var exporter = new RecipeExporter(masterList, combinedPath);
+
+                // Create a path for the combined file (e.g., using the first file's folder)
+                string combinedPath = Path.Combine(
+                    Path.GetDirectoryName(ValidDvoFiles[0].FilePath) ?? "",
+                    "Combined.dvo"
+                );
+
+                exporter.Export(formats);
+
+                if (formats.DOCX)
+                {
+                    OutputText(sender, $"   Combined DOCX: {exporter.DOCXFileName}");
+#if DEBUG
+                    ValidateWordDocument(exporter.DOCXFileName, sender!);
+#endif
+                }
+
+                if (formats.FDX)
+                    OutputText(sender, $"   Combined FDX:  {exporter.FDXFileName}");
+            }
+
+            // 4. Wrap up UI strings
+            stopwatch.Stop();
             OutputText(sender, "");
-            OutputText(sender, "Recipes processed: " + recipeCount);
+            OutputText(sender, $"Total Recipes processed: {totalRecipeCount}");
 
             TimeSpan ts = stopwatch.Elapsed;
-            string elapsedTime = String.Format("Elapsed time: {0:00}:{1:00}:{2:00}.{3:00}",
-                ts.Hours, ts.Minutes, ts.Seconds,
-                ts.Milliseconds / 10);
-            OutputText(sender, elapsedTime);
-
+            OutputText(sender, $"Elapsed time: {ts:hh\\:mm\\:ss\\.ff}");
             OutputText(sender, "");
             OutputText(sender, dropMsg);
+        }
+
+        private static void ValidateWordDocument(string docxPath, object sender)
+        {
+            using WordprocessingDocument wordprocessingDocument =
+                WordprocessingDocument.Open(docxPath, true);
+            try
+            {
+                OpenXmlValidator validator = new();
+                var errors = validator.Validate(wordprocessingDocument);
+
+                int count = 0;
+                foreach (ValidationErrorInfo error in errors)
+                {
+                    count++;
+                    OutputText(sender, "Error " + count);
+                    OutputText(sender, "Description: " + error.Description);
+                    OutputText(sender, "ErrorType: " + error.ErrorType);
+                    OutputText(sender, "Node: " + error.Node);
+                    OutputText(sender, "Path: " + error.Path.XPath);
+                    OutputText(sender, "Part: " + error.Part.Uri);
+                    OutputText(sender, "-------------------------------------------");
+                }
+
+                OutputText(sender, "*** Validate docx: total errors = " + count);
+            }
+
+            catch (Exception ex)
+            {
+                OutputText(sender, ex.Message);
+            }
         }
 
         private static void OutputText(object? sender, string msg)
@@ -290,6 +410,32 @@ namespace DVO_To_DOCX_Converter
 
         private void CbCombined_Checked(object sender, RoutedEventArgs e) => Combine = true;
         private void CbCombined_Unchecked(object sender, RoutedEventArgs e) => Combine = false;
+
+        private void BtnFDX_Checked(object sender, RoutedEventArgs e)
+        {
+            formats.FDX = true;
+            Properties.Settings.Default.BtnFDX = formats.FDX;
+            Properties.Settings.Default.Save();
+        }
+        private void BtnDOCX_Checked(object sender, RoutedEventArgs e)
+        {
+            formats.DOCX = true;
+            Properties.Settings.Default.BtnDOCX = formats.DOCX;
+            Properties.Settings.Default.Save();
+        }
+        private void BtnFDX_Unchecked(object sender, RoutedEventArgs e)
+        {
+            formats.FDX = false;
+            Properties.Settings.Default.BtnFDX = formats.FDX;
+            Properties.Settings.Default.Save();
+        }
+        private void BtnDOCX_Unchecked(object sender, RoutedEventArgs e)
+        {
+            formats.DOCX = false;
+            Properties.Settings.Default.BtnDOCX = formats.DOCX;
+            Properties.Settings.Default.Save();
+        }
+
         private void FileDropTarget_DragEnter(object sender, DragEventArgs e)
             => FileDropTarget.BorderThickness = new Thickness(5);
         private void FileDropTarget_DragLeave(object sender, DragEventArgs e)

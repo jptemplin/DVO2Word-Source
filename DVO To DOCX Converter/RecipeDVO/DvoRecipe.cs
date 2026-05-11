@@ -118,6 +118,7 @@ public class DvoMedia
     public string? EntityType { get; set; }
     public string? MediaType { get; set; }
     public string? MediaContentType { get; set; }
+    public string? MediaLocation { get; set; }
     public string? MediaFileExt { get; set; }
 
     public void Dump(TextWriter writer)

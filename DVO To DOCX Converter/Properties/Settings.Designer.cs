@@ -58,5 +58,29 @@ namespace DVO_To_DOCX_Converter.Properties {
                 this["CurrentSectionsEdit"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool BtnDOCX {
+            get {
+                return ((bool)(this["BtnDOCX"]));
+            }
+            set {
+                this["BtnDOCX"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool BtnFDX {
+            get {
+                return ((bool)(this["BtnFDX"]));
+            }
+            set {
+                this["BtnFDX"] = value;
+            }
+        }
     }
 }

@@ -44,6 +44,12 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="SkiaSharp" Version="3.119.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ExportWriters\ExportWriters.csproj" />
+    <ProjectReference Include="..\LivingCookbookData\LivingCookbookData.csproj" />
   </ItemGroup>
 
   <ItemGroup>
