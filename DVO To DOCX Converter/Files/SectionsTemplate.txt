@@ -5,11 +5,6 @@
 {dirs}
 {serv}
 {time}
-{cuis}
-{cats}
+{chap}
 {note}
-{srcs}
-{seri}
-{wine}
-{nutr}
-{rate}
+{rank}

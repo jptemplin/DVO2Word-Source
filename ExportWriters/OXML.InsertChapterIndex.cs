@@ -5,7 +5,7 @@ namespace ExportWriters
 {
     public partial class FileWriters
     {
-        private static void InsertCategoryIndex(Body body)
+        private static void InsertChapterIndex(Body body)
         {
             Paragraph p = new();
             CreateIndexField(p);

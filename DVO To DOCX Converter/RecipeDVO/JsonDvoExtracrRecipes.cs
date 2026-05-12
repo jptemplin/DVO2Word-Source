@@ -48,6 +48,7 @@ internal partial class JsonDvoFileParser : IDvoFileParser
                 CooktimeString = dbRecipe.CooktimeString,
                 Preptime = dbRecipe.Preptime?.ToString(),
                 PreptimeString = dbRecipe.PreptimeString,
+                Rank = dbRecipe.Rank,
                 Notes = dbRecipe.Notes,
                 Chapter = dbChapters.FirstOrDefault(c => c.Id == dbRecipe.Parent)?.Title
             };

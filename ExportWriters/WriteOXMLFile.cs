@@ -67,26 +67,11 @@ namespace ExportWriters
                         case "time":
                             InsertTimes(body, recipe);
                             break;
-                        case "cats":
-                            InsertCategories(body, recipe);
+                        case "chap":
+                            InsertChapter(body, recipe);
                             break;
-                        case "rate":
-                            InsertRatings(body, recipe);
-                            break;
-                        case "srcs":
-                            InsertSourceInfo(document, body, recipe);
-                            break;
-                        case "cuis":
-                            InsertCuisine(body, recipe);
-                            break;
-                        case "seri":
-                            InsertServingIdeas(body, recipe);
-                            break;
-                        case "wine":
-                            InsertWineSuggestions(body, recipe);
-                            break;
-                        case "nutr":
-                            InsertNutrition(body, recipe);
+                        case "rank":
+                            InsertRank(body, recipe);
                             break;
                         default:
                             InsertParagraph(body, $"*** Unrecognized token: {{{token}}} ***", "TokenError", 1);
@@ -103,9 +88,9 @@ namespace ExportWriters
                 InsertPageBreak(body);
                 // Index Header into the first paragraph.
                 // Use "RecipeName" style so index appears in TOC.
-                InsertParagraph(body, "Index by Categories", "RecipeName", 1);
+                InsertParagraph(body, "Index by Chapters", "RecipeName", 1);
                 // The actual Index.
-                InsertCategoryIndex(body);
+                InsertChapterIndex(body);
             }
 
             // Insert the document section properties. These must be at the end of all

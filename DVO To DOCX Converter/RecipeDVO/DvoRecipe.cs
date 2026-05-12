@@ -22,6 +22,7 @@ public class DvoRecipe
     public string? CooktimeString { get; set; }
     public string? Preptime { get; set; }
     public string? PreptimeString { get; set; }
+    public int? Rank { get; set; }
     public string? Notes { get; set; }
     public List<DvoInstruction> Instructions { get; set; } = [];
     public List<DvoIngredient> Ingredients { get; set; } = [];

@@ -87,6 +87,7 @@ public sealed partial class DsvDvoFileParser : IDvoFileParser
                 CooktimeString = recipeHead.CooktimeString,
                 Preptime = recipeHead.Preptime,
                 PreptimeString = recipeHead.PreptimeString,
+                Rank = recipeHead.Rank,
                 Notes = recipeHead.Notes
             };
 

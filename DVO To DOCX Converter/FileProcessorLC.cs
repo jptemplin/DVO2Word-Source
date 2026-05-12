@@ -198,6 +198,17 @@ public class FDXFile
                 }
             }
 
+            // Recipe Rank (number of stars)
+            if (dvoRecipe.Rank.HasValue)
+            {
+                lcRecipe.RecipeReviews = [];
+                var review = new RecipeReview()
+                {
+                    Rating = dvoRecipe.Rank.Value
+                };
+                lcRecipe.RecipeReviews.Add(review);
+            }
+
             // Done copying data. Add this recipe to the list.
             lcData.Recipes.Add(lcRecipe);
         }

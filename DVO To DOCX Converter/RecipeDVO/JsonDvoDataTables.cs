@@ -52,6 +52,9 @@ public class JsonDvoRecipe : IDvoDbTable
     [JsonPropertyName("PREPTIME")]
     public long? Preptime { get; set; }
 
+    [JsonPropertyName("RANK")]
+    public int? Rank { get; set; } = 0;
+
     public JsonDvoRecipe() { }
 }
 

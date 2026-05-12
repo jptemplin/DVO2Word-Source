@@ -28,13 +28,10 @@
 		<Compile Update="OXML.InsertName.cs">
 			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
 		</Compile>
-		<Compile Update="OXML.InsertRatings.cs">
+		<Compile Update="OXML.InsertRank.cs">
 			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
 		</Compile>
 		<Compile Update="OXML.InsertSectionProperties.cs">
-			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
-		</Compile>
-		<Compile Update="OXML.InsertSourceInfo.cs">
 			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
 		</Compile>
 		<Compile Update="OXML.InsertTimes.cs">
@@ -46,7 +43,7 @@
 		<Compile Update="OXML.InsertTOC.cs">
 			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
 		</Compile>
-		<Compile Update="OXML.InsertCategories.cs">
+		<Compile Update="OXML.InsertChapter.cs">
 			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
 		</Compile>
 		<Compile Update="OXML.InsertDirectionImage.cs">
@@ -70,25 +67,13 @@
 		<Compile Update="OXML.CreateDocFromTemplate.cs">
 			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
 		</Compile>
-		<Compile Update="OXML.InsertCuisine.cs">
-			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
-		</Compile>
-		<Compile Update="OXML.InsertServingIdeas.cs">
-			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
-		</Compile>
-		<Compile Update="OXML.InsertWineSuggestions.cs">
-			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
-		</Compile>
-		<Compile Update="OXML.InsertNutrition.cs">
-			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
-		</Compile>
 		<Compile Update="OXML.InsertDescription.cs">
 			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
 		</Compile>
 		<Compile Update="OXML.InsertNotes.cs">
 			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
 		</Compile>
-		<Compile Update="OXML.InsertCategoryIndex.cs">
+		<Compile Update="OXML.InsertChapterIndex.cs">
 			<DependentUpon>WriteOXMLFile.cs</DependentUpon>
 		</Compile>
 	</ItemGroup>

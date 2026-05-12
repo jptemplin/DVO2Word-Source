@@ -21,7 +21,7 @@ public class DsvDvoRecipe : IFromDsvRecord, IDvoDbTable
     public string? Instructions { get; set; }
     public string? Serves { get; set; }
     public string? Yield { get; set; }
-    public string? Rank { get; set; }
+    public int? Rank { get; set; }
     public string? Cooktime { get; set; }
     public string? CooktimeString { get; set; }
     public string? Preptime { get; set; }
@@ -38,7 +38,7 @@ public class DsvDvoRecipe : IFromDsvRecord, IDvoDbTable
         Instructions = fields[1];
         Serves = fields[2];
         Yield = fields[3];
-        Rank = fields[4];
+        if (int.TryParse(fields[4], out int rank)) Rank = rank;
         Cooktime = fields[5];
         CooktimeString = fields[6];
         Preptime = fields[7];
