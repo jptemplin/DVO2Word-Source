@@ -44,10 +44,10 @@ namespace ExportWriters
                             InsertName(body, recipe, 0);
                             break;
                         case "desc":
-                            InsertDescription(body, recipe); 
+                            InsertDescription(document, body, recipe); 
                             break;
                         case "note":
-                            InsertNotes(body, recipe);
+                            InsertNotes(document, body, recipe);
                             break;
                         case "mimg":
                             if (recipe.RecipeMainImage != null)
@@ -56,7 +56,7 @@ namespace ExportWriters
                             }
                             break;
                         case "ingr":
-                            InsertIngredients(body, recipe);
+                            InsertIngredients(document, body, recipe);
                             break;
                         case "dirs":
                             InsertDirections(document, recipe);

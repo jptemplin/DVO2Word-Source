@@ -1,6 +1,7 @@
 ﻿using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
+using System.Text.RegularExpressions;
 
 namespace ExportWriters
 {
@@ -61,6 +62,68 @@ namespace ExportWriters
                 txt.Text = line;
                 run.Append(txt);
             }
+        }
+
+        // This attribute tells the compiler to generate the code for this regex
+        [GeneratedRegex(@"<a\s+(?:[^>]*?\s+)?href=""(?<link>[^""]+)""[^>]*>(?<legend>.*?)</a>", RegexOptions.IgnoreCase)]
+        private static partial Regex LinkRegex();
+        
+        private static void ProcessTextWithEmbeddedLinks(WordprocessingDocument document, Body body, string input, string styleName)
+        {
+            if (string.IsNullOrWhiteSpace(input)) return;
+
+            // Use the generated regex via the partial method
+            var matches = LinkRegex().Matches(input);
+
+            Paragraph paragraph = new();
+            SetParagraphStyle(paragraph, styleName);
+
+            int lastIndex = 0;
+
+            foreach (Match match in matches)
+            {
+                // Add the plain text appearing BEFORE the link
+                string plainText = input[lastIndex..match.Index];
+                if (!string.IsNullOrEmpty(plainText))
+                {
+                    paragraph.Append(new Run(new Text(plainText) { Space = SpaceProcessingModeValues.Preserve }));
+                }
+
+                string rawLink = match.Groups["link"].Value;
+                string legend = match.Groups["legend"].Value;
+
+                if (rawLink.StartsWith("www.", StringComparison.OrdinalIgnoreCase))
+                    rawLink = "https://" + rawLink;
+
+                bool isValid = Uri.TryCreate(rawLink, UriKind.Absolute, out Uri uriResult)
+                               && (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);
+
+                if (isValid && uriResult != null)
+                {
+                    var rel = document.MainDocumentPart!.AddHyperlinkRelationship(uriResult, true);
+
+                    Hyperlink hyperlink = new() { Id = rel.Id };
+                    Run hlRun = new(
+                        new RunProperties(new RunStyle() { Val = "Hyperlink" }),
+                        new Text(legend) { Space = SpaceProcessingModeValues.Preserve }
+                    );
+                    hyperlink.Append(hlRun);
+                    paragraph.Append(hyperlink);
+                }
+                else
+                {
+                    paragraph.Append(new Run(new Text($"{legend} ({rawLink})") { Space = SpaceProcessingModeValues.Preserve }));
+                }
+
+                lastIndex = match.Index + match.Length;
+            }
+
+            if (lastIndex < input.Length)
+            {
+                paragraph.Append(new Run(new Text(input[lastIndex..]) { Space = SpaceProcessingModeValues.Preserve }));
+            }
+
+            body.Append(paragraph);
         }
 
         private static void InsertHyperlink(WordprocessingDocument document, Body body,

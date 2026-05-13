@@ -183,9 +183,11 @@ internal partial class JsonDvoFileParser : IDvoFileParser
                         dvoInstruction.ImageURL = match.Groups[1].Value;
                     }
 
-                    // Find <a> tags and replace the entire tag with just the URL.
-                    string aTagPattern = "<a\\s[^>]*?href\\s*=\\s*['\"]([^'\"]*?)['\"][^>]*>.*?</a>";
-                    instructionText = Regex.Replace(instructionText, aTagPattern, "$1", RegexOptions.IgnoreCase);
+                    // No: We now want to keep the <a tags so we can insert hyperlinks in the Word document.
+                    //
+                    //// Find <a> tags and replace the entire tag with just the URL.
+                    //string aTagPattern = "<a\\s[^>]*?href\\s*=\\s*['\"]([^'\"]*?)['\"][^>]*>.*?</a>";
+                    //instructionText = Regex.Replace(instructionText, aTagPattern, "$1", RegexOptions.IgnoreCase);
 
                     // Remove all variations of <br>, <br/>, and <br /> tags.
                     string brTagPattern = "<br\\s*/?>";

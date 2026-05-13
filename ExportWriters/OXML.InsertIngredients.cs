@@ -1,11 +1,12 @@
-﻿using DocumentFormat.OpenXml.Wordprocessing;
+﻿using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Wordprocessing;
 using LivingCookbookData;
 
 namespace ExportWriters
 {
     public partial class FileWriters
     {
-        private static void InsertIngredients(Body body, Recipe r, int linesBefore = 1)
+        private static void InsertIngredients(WordprocessingDocument document, Body body, Recipe r, int linesBefore = 1)
         {
             if (r.RecipeIngredients != null && r.RecipeIngredients.Count > 0)
             {
@@ -20,7 +21,16 @@ namespace ExportWriters
                         ingredient.Unit + " " : "";
                     ingredientStr += ingredient.Ingredient;
 
-                    InsertParagraph(body, ingredientStr, "RecipeIngredient");
+                    if (ingredientStr.Contains("<a ", StringComparison.OrdinalIgnoreCase))
+                    {
+                        // High-cost: Regex and Relationship building
+                        ProcessTextWithEmbeddedLinks(document, body, ingredientStr, "RecipeIngredient");
+                    }
+                    else
+                    {
+                        // Low-cost: Just a standard paragraph
+                        InsertParagraph(body, ingredientStr, "RecipeIngredient");
+                    }
                 }
             }
         }

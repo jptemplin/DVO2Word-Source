@@ -36,11 +36,7 @@ public class FDXFile
             // Notes - new in Cook'n 16.
             if (!string.IsNullOrEmpty(dvoRecipe.Notes))
             {
-                if (lcRecipe.Comments.Length > 0)
-                {
-                    lcRecipe.Comments += "\n\n";
-                }
-                lcRecipe.Comments += dvoRecipe.Notes;
+                lcRecipe.Notes = dvoRecipe.Notes;
             }
 
             // Cook Time
