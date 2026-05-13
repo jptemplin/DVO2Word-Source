@@ -1,12 +1,13 @@
-﻿using System.IO;
-using System.Xml.Serialization;
-using System.Xml;
-using RecipeParsingUtilities;
-using System.IO.Compression;
-using DVO_To_DOCX_Converter.RecipeDVO;
+﻿using DVO_To_DOCX_Converter.RecipeDVO;
 using LivingCookbookData;
-using System.Net.Http;
+using RecipeParsingUtilities;
 using SkiaSharp;
+using System.IO;
+using System.IO.Compression;
+using System.Net.Http;
+using System.Text.RegularExpressions;
+using System.Xml;
+using System.Xml.Serialization;
 
 namespace DVO_To_DOCX_Converter;
 
@@ -52,6 +53,10 @@ public class FDXFile
                 }
                 lcRecipe.Comments += dvoRecipe.Notes;
             }
+
+            // Finally , find <a> tags and replace the entire tag with just the URL.
+            string aTagPattern = "<a\\s[^>]*?href\\s*=\\s*['\"]([^'\"]*?)['\"][^>]*>.*?</a>";
+            lcRecipe.Comments = Regex.Replace(lcRecipe.Comments, aTagPattern, "$1", RegexOptions.IgnoreCase);
 
             // Cook Time
             if (dvoRecipe.Cooktime != null)
