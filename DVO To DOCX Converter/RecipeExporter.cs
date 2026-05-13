@@ -20,7 +20,7 @@ internal class RecipeExporter(List<DvoRecipe> recipes, string dvoFilePath)
         if (!formats.FDX && !formats.DOCX) return;
 
         // 2. Create the export data object
-        LCExportData lcData = FDXFile.CreateFDXFile(DVOFileName, Recipes);
+        LCExportData lcData = FDXFile.CreateFDXFile(Recipes);
 
         // 3. Pattern Match: Ensure lcData and Recipes exist before proceeding
         // This creates a local 'recipes' variable that is guaranteed non-null

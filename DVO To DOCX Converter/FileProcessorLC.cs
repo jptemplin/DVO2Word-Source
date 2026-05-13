@@ -12,7 +12,7 @@ namespace DVO_To_DOCX_Converter;
 
 public class FDXFile
 {
-    public static LCExportData CreateFDXFile(string dvoFilename, List<DvoRecipe> recipes)
+    public static LCExportData CreateFDXFile(List<DvoRecipe> recipes)
     {
         LCExportData lcData = new()
         {

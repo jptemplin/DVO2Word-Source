@@ -40,7 +40,7 @@ namespace ExportWriters
 
             var element = new Drawing(
                 new DW.Inline(
-                    new DW.Extent { Cx = (Int64Value)emuWidth, Cy = (Int64Value)emuHeight },
+                    new DW.Extent { Cx = (Int64Value)(long)emuWidth, Cy = (Int64Value)(long)emuHeight },
                     new DW.EffectExtent { LeftEdge = 0L, TopEdge = 0L, RightEdge = 0L, BottomEdge = 0L },
                     new DW.DocProperties { Id = (UInt32Value)imageID, Name = pictureName },
                     new DW.NonVisualGraphicFrameDrawingProperties(
@@ -63,7 +63,7 @@ namespace ExportWriters
                                 new A.Pictures.ShapeProperties(
                                     new A.Transform2D(
                                         new A.Offset { X = 0L, Y = 0L },
-                                        new A.Extents { Cx = (Int64Value)emuWidth, Cy = (Int64Value)emuHeight }),
+                                        new A.Extents { Cx = (Int64Value)(long)emuWidth, Cy = (Int64Value)(long)emuHeight }),
                                     new A.PresetGeometry(
                                         new A.AdjustValueList())
                                     { Preset = A.ShapeTypeValues.Rectangle })))

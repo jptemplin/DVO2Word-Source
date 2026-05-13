@@ -362,8 +362,16 @@ namespace DVO_To_DOCX_Converter
 
         private static void ValidateWordDocument(string docxPath, object sender)
         {
+            // Ensure the path isn't null before attempting to open
+            if (string.IsNullOrEmpty(docxPath))
+            {
+                OutputText(sender, "Error: Document path is null or empty.");
+                return;
+            }
+
             using WordprocessingDocument wordprocessingDocument =
                 WordprocessingDocument.Open(docxPath, true);
+
             try
             {
                 OpenXmlValidator validator = new();
@@ -373,18 +381,22 @@ namespace DVO_To_DOCX_Converter
                 foreach (ValidationErrorInfo error in errors)
                 {
                     count++;
-                    OutputText(sender, "Error " + count);
-                    OutputText(sender, "Description: " + error.Description);
-                    OutputText(sender, "ErrorType: " + error.ErrorType);
-                    OutputText(sender, "Node: " + error.Node);
-                    OutputText(sender, "Path: " + error.Path.XPath);
-                    OutputText(sender, "Part: " + error.Part.Uri);
+                    OutputText(sender, $"Error {count}");
+                    OutputText(sender, $"Description: {error.Description}");
+                    OutputText(sender, $"ErrorType: {error.ErrorType}");
+                    OutputText(sender, $"Node: {error.Node}");
+
+                    // Access XPath safely; default to "N/A" if Path is null
+                    OutputText(sender, $"Path: {error.Path?.XPath ?? "N/A"}");
+
+                    // Access Uri safely; default to "N/A" if Part is null
+                    OutputText(sender, $"Part: {error.Part?.Uri.ToString() ?? "N/A"}");
+
                     OutputText(sender, "-------------------------------------------");
                 }
 
-                OutputText(sender, "*** Validate docx: total errors = " + count);
+                OutputText(sender, $"*** Validate docx: total errors = {count}");
             }
-
             catch (Exception ex)
             {
                 OutputText(sender, ex.Message);
