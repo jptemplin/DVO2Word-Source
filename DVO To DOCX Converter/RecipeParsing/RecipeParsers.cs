@@ -135,15 +135,18 @@ public partial class RecipeParseUtils
         return new Tuple<string, string>(numPart, restPart);
     }
 
+    //Cook'n Cooktime and Preptime fields sometimes have a leading ":" or "0:" before a number of minutes.
     [GeneratedRegex(@"
-                ^                     # Anchor at the start of the string
-                (?<ws>\s*)            # Match leading whitespace, group into ws
-                (?<num>               # Match a number that follows, group into num
-                    \d*\.\d*       |  # Could be a decimal, like 3.14 or 25. or .5
-                    \d+               # Could be an integer like 36
-                )                     # Capture rest of the string, stripping off
-                \s*(?<rest>.*)        #    any leading whitespace, group into rest
-                ", RegexOptions.IgnorePatternWhitespace)]
+    ^                       # Anchor at the start of the string
+    (?<ws>\s*)              # Match leading whitespace, group into ws
+    (?:0?:)?                # Match optional leading ':' or '0:', but don't capture it
+    (?<num>                 # Match a number that follows, group into num
+        \d*\.\d*            #   Could be a decimal, like 3.14 or 25. or .5
+        |                   #   OR
+        \d+                 #   Could be an integer like 36
+    )                       # End of num group
+    \s*(?<rest>.*)          # Match rest of string, stripping leading whitespace, group into rest
+    ", RegexOptions.IgnorePatternWhitespace)]
     private static partial Regex MyRegex1();
 
     public static Tuple<string, string> ParseStringWithLeadingNumericNoFractions(string inString)
@@ -163,7 +166,6 @@ public partial class RecipeParseUtils
         }
         return new Tuple<string, string>(numPart, restPart);
     }
-
 
     [GeneratedRegex(@"^(\d+)\s+(\d+)\/(\d+)$", RegexOptions.Compiled)]
     private static partial Regex MixedFracRegex();
