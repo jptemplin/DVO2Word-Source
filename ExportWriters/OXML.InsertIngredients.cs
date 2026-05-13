@@ -13,11 +13,6 @@ namespace ExportWriters
 
                 foreach (var ingredient in r.RecipeIngredients)
                 {
-                    string styleName = "RecipeIngredient";
-                    if (ingredient.Code == "T") styleName = "RecipeIngredientTitle";
-                    if (ingredient.Code == "S") styleName = "RecipeIngredientSubtitle";
-                    if (ingredient.Code == "R") styleName = "RecipeIngredientRecipe";
-
                     string ingredientStr = "";
                     ingredientStr += ingredient.Quantity.Length > 0 ?
                         ingredient.Quantity + " " : "";
@@ -25,7 +20,7 @@ namespace ExportWriters
                         ingredient.Unit + " " : "";
                     ingredientStr += ingredient.Ingredient;
 
-                    InsertParagraph(body, ingredientStr, styleName);
+                    InsertParagraph(body, ingredientStr, "RecipeIngredient");
                 }
             }
         }
