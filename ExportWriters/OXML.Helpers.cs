@@ -14,7 +14,7 @@ namespace ExportWriters
             var p = new Paragraph();
             SetParagraphStyle(p, styleName);
             Run r = new();
-            ParseTextForOpenXML(r, text);
+            AppendTextWithBreaks(r, text);
             p.Append(r);
             body.Append(p);
         }
@@ -38,43 +38,34 @@ namespace ExportWriters
             body.Append(new Paragraph(new Run(new Break() { Type = BreakValues.Page })));
         }
 
-        // This functions replaces all the newline characters embedded in the text with
-        // equivalent OpenXML run breaks.
         // Web reference: https://stackoverflow.com/questions/2871887/inserting-newlines-in-word-using-openxml
-        private static void ParseTextForOpenXML(Run run, string textualData)
+        private static void AppendTextWithBreaks(Run run, string text)
         {
-            string[] newLineArray = [ Environment.NewLine, "\n", "\r\n", "\n\r", 
-                "&#xD;&#xA;", "&#xA;&#xD;", "&#013;&#010;", "&#010;&#013;"];
-            string[] textArray = textualData.Split(newLineArray, StringSplitOptions.None);
+            string[] newLineArray = [ Environment.NewLine, "\n", "\r\n", "\n\r",
+        "&#xD;&#xA;", "&#xA;&#xD;", "&#013;&#010;", "&#010;&#013;" ];
 
-            bool first = true;
+            string[] textArray = text.Split(newLineArray, StringSplitOptions.None);
 
-            foreach (string line in textArray)
+            for (int i = 0; i < textArray.Length; i++)
             {
-                if (!first)
+                if (i > 0)
                 {
                     run.Append(new Break());
                 }
 
-                first = false;
-
-                Text txt = new() { Space = SpaceProcessingModeValues.Preserve }; ;
-                txt.Text = line;
-                run.Append(txt);
+                run.Append(new Text(textArray[i]) { Space = SpaceProcessingModeValues.Preserve });
             }
         }
 
         // This attribute tells the compiler to generate the code for this regex
         [GeneratedRegex(@"<a\s+(?:[^>]*?\s+)?href=""(?<link>[^""]+)""[^>]*>(?<legend>.*?)</a>", RegexOptions.IgnoreCase)]
         private static partial Regex LinkRegex();
-        
-        private static void ProcessTextWithEmbeddedLinks(WordprocessingDocument document, Body body, string input, string styleName)
+
+        private static void ProcessTextWithEmbeddeds(WordprocessingDocument document, Body body, string input, string styleName)
         {
             if (string.IsNullOrWhiteSpace(input)) return;
 
-            // Use the generated regex via the partial method
             var matches = LinkRegex().Matches(input);
-
             Paragraph paragraph = new();
             SetParagraphStyle(paragraph, styleName);
 
@@ -82,45 +73,52 @@ namespace ExportWriters
 
             foreach (Match match in matches)
             {
-                // Add the plain text appearing BEFORE the link
+                // 1. Handle plain text BEFORE the link
                 string plainText = input[lastIndex..match.Index];
                 if (!string.IsNullOrEmpty(plainText))
                 {
-                    paragraph.Append(new Run(new Text(plainText) { Space = SpaceProcessingModeValues.Preserve }));
+                    Run textRun = new();
+                    AppendTextWithBreaks(textRun, plainText);
+                    paragraph.Append(textRun);
                 }
 
+                // 2. Extract and Fix Link
                 string rawLink = match.Groups["link"].Value;
                 string legend = match.Groups["legend"].Value;
-
-                if (rawLink.StartsWith("www.", StringComparison.OrdinalIgnoreCase))
-                    rawLink = "https://" + rawLink;
+                if (rawLink.StartsWith("www.", StringComparison.OrdinalIgnoreCase)) rawLink = "https://" + rawLink;
 
                 bool isValid = Uri.TryCreate(rawLink, UriKind.Absolute, out Uri uriResult)
                                && (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);
 
-                if (isValid && uriResult != null)
+                if (isValid)
                 {
                     var rel = document.MainDocumentPart!.AddHyperlinkRelationship(uriResult, true);
-
                     Hyperlink hyperlink = new() { Id = rel.Id };
-                    Run hlRun = new(
-                        new RunProperties(new RunStyle() { Val = "Hyperlink" }),
-                        new Text(legend) { Space = SpaceProcessingModeValues.Preserve }
-                    );
+
+                    Run hlRun = new(new RunProperties(new RunStyle() { Val = "Hyperlink" }));
+                    // LEGEND might also contain a newline (unlikely but possible in HTML)
+                    AppendTextWithBreaks(hlRun, legend);
+
                     hyperlink.Append(hlRun);
                     paragraph.Append(hyperlink);
                 }
                 else
                 {
-                    paragraph.Append(new Run(new Text($"{legend} ({rawLink})") { Space = SpaceProcessingModeValues.Preserve }));
+                    // Fallback for invalid links
+                    Run fallbackRun = new();
+                    AppendTextWithBreaks(fallbackRun, $"{legend} ({rawLink})");
+                    paragraph.Append(fallbackRun);
                 }
 
                 lastIndex = match.Index + match.Length;
             }
 
+            // 3. Handle remaining text AFTER the last link
             if (lastIndex < input.Length)
             {
-                paragraph.Append(new Run(new Text(input[lastIndex..]) { Space = SpaceProcessingModeValues.Preserve }));
+                Run trailingRun = new();
+                AppendTextWithBreaks(trailingRun, input[lastIndex..]);
+                paragraph.Append(trailingRun);
             }
 
             body.Append(paragraph);

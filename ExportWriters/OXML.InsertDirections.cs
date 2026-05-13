@@ -24,16 +24,7 @@ namespace ExportWriters
                     procStr = count + ".\t" + procedure.ProcedureText;
                     styleName = "RecipeDirection";
 
-                    if (procStr.Contains("<a ", StringComparison.OrdinalIgnoreCase))
-                    {
-                        // High-cost: Regex and Relationship building
-                        ProcessTextWithEmbeddedLinks(document, body, procStr, styleName);
-                    }
-                    else
-                    {
-                        // Low-cost: Just a standard paragraph
-                        InsertParagraph(body, procStr, styleName);
-                    }
+                    ProcessTextWithEmbeddeds(document, body, procStr, styleName);
 
                     // If the procedure step has an image, put it in a new paragraph after it.
                     if (procedure.Image != null)

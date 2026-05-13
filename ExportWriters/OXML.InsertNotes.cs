@@ -13,16 +13,7 @@ namespace ExportWriters
             {
                 InsertParagraph(body, "Notes", "RecipeNotesTitle", linesBefore);
 
-                if (r.Notes.Contains("<a ", StringComparison.OrdinalIgnoreCase))
-                {
-                    // High-cost: Regex and Relationship building
-                    ProcessTextWithEmbeddedLinks(document, body, r.Notes, "RecipeNotes");
-                }
-                else
-                {
-                    // Low-cost: Just a standard paragraph
-                    InsertParagraph(body, r.Notes, "RecipeNotes");
-                }
+                ProcessTextWithEmbeddeds(document, body, r.Notes, "RecipeNotes");
             }
         }
     }

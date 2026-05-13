@@ -12,16 +12,7 @@ namespace ExportWriters
             {
                 InsertBlankLines(body, linesBefore);
 
-                if (r.Description.Contains("<a ", StringComparison.OrdinalIgnoreCase))
-                {
-                    // High-cost: Regex and Relationship building
-                    ProcessTextWithEmbeddedLinks(document, body, r.Description, "RecipeDescription");
-                }
-                else
-                {
-                    // Low-cost: Just a standard paragraph
-                    InsertParagraph(body, r.Description, "RecipeDescription");
-                }
+                ProcessTextWithEmbeddeds(document, body, r.Description, "RecipeDescription");
             }
         }
     }

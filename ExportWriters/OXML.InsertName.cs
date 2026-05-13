@@ -18,7 +18,7 @@ namespace ExportWriters
                 SetParagraphStyle(p, "RecipeName");
 
                 Run run = new();
-                ParseTextForOpenXML(run, r.Name);
+                AppendTextWithBreaks(run, r.Name);
                 p.Append(run);
 
                 if (r.RecipeTypes.Length > 0)

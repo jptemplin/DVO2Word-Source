@@ -21,16 +21,7 @@ namespace ExportWriters
                         ingredient.Unit + " " : "";
                     ingredientStr += ingredient.Ingredient;
 
-                    if (ingredientStr.Contains("<a ", StringComparison.OrdinalIgnoreCase))
-                    {
-                        // High-cost: Regex and Relationship building
-                        ProcessTextWithEmbeddedLinks(document, body, ingredientStr, "RecipeIngredient");
-                    }
-                    else
-                    {
-                        // Low-cost: Just a standard paragraph
-                        InsertParagraph(body, ingredientStr, "RecipeIngredient");
-                    }
+                    ProcessTextWithEmbeddeds(document, body, ingredientStr, "RecipeIngredient");
                 }
             }
         }
