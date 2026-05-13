@@ -26,17 +26,31 @@ public class FDXFile
                 // Recipe Name
                 Name = dvoRecipe.Title ?? "",
 
-                // Description
-                Description = dvoRecipe.Description ?? "",
-
                 // Yield
                 Yield = dvoRecipe.Yield ?? "",
             };
+
+            //In LC there is only a comments filed, so we concatenate the description and notes into that field.
+            //If there is only one of them, we just use that one for the comments.
+
+            lcRecipe.Comments = "";
+
+            // Description
+            if (!string.IsNullOrEmpty(dvoRecipe.Description))
+            {
+                lcRecipe.Description = dvoRecipe.Description;
+                lcRecipe.Comments += dvoRecipe.Description;
+            }
 
             // Notes - new in Cook'n 16.
             if (!string.IsNullOrEmpty(dvoRecipe.Notes))
             {
                 lcRecipe.Notes = dvoRecipe.Notes;
+                if (lcRecipe.Comments != "")
+                {
+                    lcRecipe.Comments += "\n\n"; // Separate description and notes with some space if both exist.
+                }
+                lcRecipe.Comments += dvoRecipe.Notes;
             }
 
             // Cook Time
