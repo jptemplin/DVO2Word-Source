@@ -34,13 +34,13 @@ namespace ExportWriters
 
             double englishMetricUnitsPerInch = 914400;
 
-            //calculate size in emu
-            double emuWidth = width * englishMetricUnitsPerInch;
-            double emuHeight = height * englishMetricUnitsPerInch;
+            // calculate size in emu and convert to long immediately
+            long longEmuWidth = (long)(width * englishMetricUnitsPerInch);
+            long longEmuHeight = (long)(height * englishMetricUnitsPerInch);
 
             var element = new Drawing(
                 new DW.Inline(
-                    new DW.Extent { Cx = (Int64Value)(long)emuWidth, Cy = (Int64Value)(long)emuHeight },
+                    new DW.Extent { Cx = longEmuWidth, Cy = longEmuHeight },
                     new DW.EffectExtent { LeftEdge = 0L, TopEdge = 0L, RightEdge = 0L, BottomEdge = 0L },
                     new DW.DocProperties { Id = (UInt32Value)imageID, Name = pictureName },
                     new DW.NonVisualGraphicFrameDrawingProperties(
@@ -63,7 +63,7 @@ namespace ExportWriters
                                 new A.Pictures.ShapeProperties(
                                     new A.Transform2D(
                                         new A.Offset { X = 0L, Y = 0L },
-                                        new A.Extents { Cx = (Int64Value)(long)emuWidth, Cy = (Int64Value)(long)emuHeight }),
+                                        new A.Extents { Cx = longEmuWidth, Cy = longEmuHeight }),
                                     new A.PresetGeometry(
                                         new A.AdjustValueList())
                                     { Preset = A.ShapeTypeValues.Rectangle })))
