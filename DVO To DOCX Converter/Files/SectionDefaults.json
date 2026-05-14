@@ -5,8 +5,8 @@
     { "token": "desc", "label": "Description" },
     { "token": "ingr", "label": "Ingredients" },
     { "token": "dirs", "label": "Directions" },
-    { "token": "serv", "label": "Servings" },
-    { "token": "time", "label": "Preparation Times" },
+    { "token": "serv", "label": "Servings & Yield" },
+    { "token": "time", "label": "Prep & Cook Times" },
     { "token": "chap", "label": "Chapter" },
     { "token": "note", "label": "Notes" },
     { "token": "rank", "label": "Rank" }
