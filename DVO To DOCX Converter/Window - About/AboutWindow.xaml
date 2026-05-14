@@ -8,12 +8,12 @@
             <Image Source="../ClocheIcon.ico" Height="64" Width="64" />
             <TextBlock x:Name="TbVersion" Text="Version Goes Here" FontSize="24" LineHeight="Auto" Width="Auto" TextAlignment="Center" Margin="0,0,0,10"/>
             <TextBlock FontSize="16" LineHeight="Auto" Width="Auto" TextAlignment="Center" Margin="0,10,0,0">           
-            <Hyperlink NavigateUri="https://www.microsoft.com/store/apps/9P3GWL2K7H18" RequestNavigate="Hyperlink_RequestNavigate">
+            <Hyperlink NavigateUri="https://apps.microsoft.com/detail/9N0WF1CPXF68" RequestNavigate="Hyperlink_RequestNavigate">
                 Microsoft Store Link
             </Hyperlink>
             </TextBlock>
             <TextBlock FontSize="16" LineHeight="Auto" Width="Auto" TextAlignment="Center" Margin="0,20,0,0">           
-            <Hyperlink NavigateUri="mailto:jonsusefulapps@gmail.com?subject=App Support MC2Word" RequestNavigate="Email_RequestNavigate">
+            <Hyperlink NavigateUri="mailto:jonsusefulapps@gmail.com?subject=App Support DVO2Word" RequestNavigate="Email_RequestNavigate">
                 Click This Link to Email Support
             </Hyperlink>
             </TextBlock>
