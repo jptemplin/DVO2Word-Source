@@ -3,12 +3,17 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
-	  <Platforms>AnyCPU;x86;x64;ARM64</Platforms>
-	  <RootNamespace>DVO_To_DOCX_Converter</RootNamespace>
+	<Platforms>AnyCPU;x86;x64;ARM64</Platforms>
+	<RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+	<RootNamespace>DVO_To_DOCX_Converter</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <ApplicationIcon>ClocheIcon.ico</ApplicationIcon>
+	<Deterministic>false</Deterministic>
+	<GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+	<GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+	<AssemblyVersion>1.0.*</AssemblyVersion>
   </PropertyGroup>
 
 	<PropertyGroup Condition="'$(Platform)' == 'x86'">

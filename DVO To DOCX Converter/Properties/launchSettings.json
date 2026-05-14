@@ -1,8 +1,7 @@
 {
   "profiles": {
     "DVO To DOCX Converter": {
-      "commandName": "Project",
-      "commandLineArgs": "NOVER"
+      "commandName": "Project"
     }
   }
 }
